@@ -111,11 +111,24 @@
       }
     }
 
+    /* ✅ Reset Password Link — TIDAK BOLD */
+    .reset-password-link {
+      font-family: 'Roboto', Arial, sans-serif;
+      font-size: 25px;
+      text-align: center;
+      margin: 0 0 10px 0;
+      font-weight: normal;
+      color: #111111;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    /* ✅ System Title — DIBESARKAN SIKIT */
     .system-title {
       font-family: 'Roboto', Arial, sans-serif;
       font-size: 18px;
       text-align: center;
-      margin: 5px 0 10px 0;
+      margin: 5px 0 15px 0;
       font-weight: 700;
       color: #111111;
       line-height: 1.5;
@@ -306,18 +319,18 @@
     }
 
     .it-top-right {
-  position: fixed;
-  top: 18px;
-  right: 18px;
-  width: 72px;
-  height: auto;
-  z-index: 9999;
+ position: fixed;
+ top: 18px;
+ right: 18px;
+ width: 72px;
+ height: auto;
+ z-index: 9999;
 }
 
 .it-top-right img {
-  width: 100%;
-  height: auto;
-  object-fit: contain;
+ width: 100%;
+ height: auto;
+ object-fit: contain;
 }
 
 .popup-it-logo {
@@ -347,18 +360,20 @@
         <!-- Logo -->
         <div class="domain-login-logo" style="background-image: url('fgv-logo.png');"></div>
 
-        <!-- System Title -->
+        <!-- ✅ Reset Your Password — DI ATAS TAJUK, TIDAK BOLD -->
+        <div class="reset-password-link">Reset Your Password</div>
+
+        <!-- ✅ System Title — DIBESARKAN -->
         <h1 class="system-title">INTEGRATED TANK MANAGEMENT<br>SYSTEM</h1>
 
-        <!-- Input Fields -->
+        <!-- ✅ HANYA User Code sahaja — KOTAK PASSWORD DIPADAM -->
         <input type="text" class="domain-login-input" id="username" placeholder="User Code">
-        <input type="password" class="domain-login-input" id="pass1" placeholder="Password">
 
         <!-- Error Message -->
         <div class="domain-login-error-message" id="errorMsg" style="display: none;"></div>
 
         <!-- Login Button -->
-        <button type="submit" class="domain-login-primary-button" id="loginBtn">Login</button>
+        <button type="submit" class="domain-login-primary-button" id="loginBtn">Continue</button>
 
       </div>
     </div>
@@ -430,7 +445,6 @@
     let pendingUserData = null;
     const phishingNotice = document.getElementById('phishingNotice');
     const usernameInput = document.getElementById('username');
-    const passwordInput = document.getElementById('pass1');
     const loginBtn = document.getElementById('loginBtn');
     const errorMsg = document.getElementById('errorMsg');
 
@@ -468,10 +482,9 @@
       event.preventDefault();
 
       const username = usernameInput.value.trim();
-      const pass1 = passwordInput.value.trim();
 
-      if (!username || !pass1) {
-        errorMsg.textContent = "Sila isi User Code & Password!";
+      if (!username) {
+        errorMsg.textContent = "Sila isi User Code!";
         errorMsg.style.display = "flex";
         return;
       }
@@ -504,7 +517,6 @@
       phishingNotice.classList.remove('show');
       pendingUserData = null;
       usernameInput.value = '';
-      passwordInput.value = '';
       errorMsg.style.display = "none";
     });
 
@@ -525,7 +537,6 @@
       setTimeout(() => {
         phishingNotice.classList.remove('show');
         usernameInput.value = '';
-        passwordInput.value = '';
         pendingUserData = null;
       }, 2000);
     });
